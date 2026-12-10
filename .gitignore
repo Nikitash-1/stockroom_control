@@ -1,0 +1,17 @@
+
+.idea/
+.vscode/
+*.iml
+
+
+*.db
+*.sqlite
+
+
+target/
+bin/
+obj/
+
+
+.DS_Store
+Thumbs.db
