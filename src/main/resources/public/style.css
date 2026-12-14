@@ -1,0 +1,39 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f5f7; color: #222; }
+.card { background: #fff; border-radius: 8px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.login-card { width: 320px; margin: 120px auto; display: flex; flex-direction: column; gap: 10px; }
+.login-card h2 { margin: 0 0 4px; font-size: 20px; text-align: center; }
+.hint { font-size: 12px; color: #777; text-align: center; margin: 0 0 8px; }
+
+header { background: #2c3e50; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+nav { background: #34495e; padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+main { padding: 24px; }
+section { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+
+button { background: #3498db; color: #fff; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer; }
+button:hover { background: #2980b9; }
+button.small { padding: 4px 12px; font-size: 13px; background: #e74c3c; }
+button.small:hover { background: #c0392b; }
+.nav-btn { background: transparent; border: 1px solid #7f8c8d; }
+.nav-btn.active { background: #3498db; border-color: #3498db; }
+
+input, select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+.form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+
+table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
+th { background: #ecf0f1; }
+
+.low { color: #e74c3c; font-weight: bold; }
+.ok { color: #27ae60; }
+.error { color: #e74c3c; font-size: 14px; }
+.msg { font-size: 14px; margin-top: 8px; min-height: 18px; }
+.msg.ok { color: #27ae60; }
+.msg.error { color: #e74c3c; }
+
+.chart { display: flex; align-items: flex-end; gap: 8px; height: 220px; padding: 10px 0; overflow-x: auto; }
+.chart .bar-wrap { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 70px; height: 100%; }
+.chart .bar { width: 40px; background: #3498db; border-radius: 3px 3px 0 0; }
+.chart .bar.negative { background: #e74c3c; }
+.chart .bar-label { font-size: 11px; color: #555; margin-top: 4px; text-align: center; max-width: 90px; }
+.chart .bar-value { font-size: 12px; font-weight: bold; }
+.order-block { border: 1px solid #ddd; border-radius: 6px; padding: 10px; margin-bottom: 8px; font-size: 14px; }

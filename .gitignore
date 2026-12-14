@@ -1,1 +1,9 @@
+# Сборка Maven
+target/
+
+# База данных SQLite
 *.db
+
+# Логи
+*.log
+*.err

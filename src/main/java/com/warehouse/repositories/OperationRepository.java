@@ -28,6 +28,21 @@ public class OperationRepository {
         }
     }
 
+    public List<Operation> findAll() {
+        List<Operation> ops = new ArrayList<>();
+        String sql = "SELECT * FROM operations ORDER BY id DESC LIMIT 50";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                ops.add(mapRow(rs));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return ops;
+    }
+
     public List<Operation> findByProductAndPeriod(int productId, LocalDateTime from, LocalDateTime to) {
         List<Operation> ops = new ArrayList<>();
         String sql = "SELECT * FROM operations WHERE product_id = ? AND date BETWEEN ? AND ?";
@@ -40,18 +55,22 @@ public class OperationRepository {
             
             ResultSet rs = pstmt.executeQuery();
             while (rs.next()) {
-                ops.add(new Operation(
-                    rs.getInt("id"),
-                    rs.getString("type"),
-                    rs.getInt("product_id"),
-                    rs.getInt("quantity"),
-                    LocalDateTime.parse(rs.getString("date")),
-                    rs.getInt("user_id")
-                ));
+                ops.add(mapRow(rs));
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
         return ops;
+    }
+
+    private Operation mapRow(ResultSet rs) throws SQLException {
+        return new Operation(
+            rs.getInt("id"),
+            rs.getString("type"),
+            rs.getInt("product_id"),
+            rs.getInt("quantity"),
+            LocalDateTime.parse(rs.getString("date")),
+            rs.getInt("user_id")
+        );
     }
 }
