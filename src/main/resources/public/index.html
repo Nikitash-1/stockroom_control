@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Система управления складом</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Экран авторизации -->
+<div id="loginScreen" class="card login-card">
+  <h2>Система управления складом</h2>
+  <p class="hint">Вход: admin/admin, kladovshik/kladovshik, manager/manager</p>
+  <input id="login" placeholder="Логин">
+  <input id="password" type="password" placeholder="Пароль">
+  <button onclick="login()">Войти</button>
+  <div id="loginError" class="error"></div>
+</div>
+
+<!-- Основной экран -->
+<div id="mainScreen" hidden>
+  <header>
+    <span id="userInfo"></span>
+    <button class="small" onclick="logout()">Выйти</button>
+  </header>
+
+  <nav id="nav">
+    <button data-section="products" class="nav-btn active">Остатки</button>
+    <button data-section="income" class="nav-btn">Приход</button>
+    <button data-section="expense" class="nav-btn">Расход</button>
+    <button data-section="adjust" class="nav-btn">Корректировка</button>
+    <button data-section="lowstock" class="nav-btn">Заказ со склада</button>
+    <button data-section="stats" class="nav-btn">Статистика склада</button>
+    <button data-section="orders" class="nav-btn">Заказы</button>
+    <button data-section="ops" class="nav-btn">Журнал операций</button>
+  </nav>
+
+  <main>
+    <!-- Остатки товаров -->
+    <section id="products">
+      <h3>Остатки товаров</h3>
+      <table>
+        <thead><tr><th>Артикул</th><th>Наименование</th><th>Ед.</th><th>Остаток</th><th>Мин.</th><th>Цена</th><th>Статус</th></tr></thead>
+        <tbody id="productsBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Приход -->
+    <section id="income" hidden>
+      <h3>Оформить приход</h3>
+      <div class="form">
+        <select id="incomeProduct"></select>
+        <input id="incomeQty" type="number" min="1" placeholder="Количество">
+        <button onclick="registerOperation('INCOME')">Оформить приход</button>
+      </div>
+      <div id="incomeMsg" class="msg"></div>
+    </section>
+
+    <!-- Расход -->
+    <section id="expense" hidden>
+      <h3>Оформить расход</h3>
+      <div class="form">
+        <select id="expenseProduct"></select>
+        <input id="expenseQty" type="number" min="1" placeholder="Количество">
+        <button onclick="registerOperation('EXPENSE')">Оформить расход</button>
+      </div>
+      <div id="expenseMsg" class="msg"></div>
+    </section>
+
+    <!-- Корректировка (только администратор) -->
+    <section id="adjust" hidden>
+      <h3>Скорректировать остатки</h3>
+      <div class="form">
+        <select id="adjustProduct"></select>
+        <input id="adjustQty" type="number" min="0" placeholder="Новый остаток">
+        <button onclick="registerOperation('ADJUSTMENT')">Скорректировать</button>
+      </div>
+      <div id="adjustMsg" class="msg"></div>
+    </section>
+
+    <!-- Заказ со склада -->
+    <section id="lowstock" hidden>
+      <h3>Товары к закупке (остаток ниже минимума)</h3>
+      <table>
+        <thead><tr><th>Артикул</th><th>Наименование</th><th>Остаток</th><th>Мин.</th><th>Заказать (кол-во)</th></tr></thead>
+        <tbody id="lowStockBody"></tbody>
+      </table>
+      <button onclick="createOrder()">Сформировать заказ</button>
+      <div id="orderMsg" class="msg"></div>
+    </section>
+
+    <!-- Статистика -->
+    <section id="stats" hidden>
+      <h3>Статистика склада (график движения коли-чества)</h3>
+      <div class="form">
+        <select id="chartProduct"></select>
+        <label>с <input id="chartFrom" type="date"></label>
+        <label>по <input id="chartTo" type="date"></label>
+        <button onclick="loadChart()">Построить</button>
+      </div>
+      <div id="chart" class="chart"></div>
+    </section>
+
+    <!-- Заказы на закупку -->
+    <section id="orders" hidden>
+      <h3>Заказы на закупку</h3>
+      <div id="ordersList"></div>
+    </section>
+
+    <!-- Журнал операций -->
+    <section id="ops" hidden>
+      <h3>Журнал операций</h3>
+      <table>
+        <thead><tr><th>Дата</th><th>Тип</th><th>Товар</th><th>Количество</th><th>Пользователь</th></tr></thead>
+        <tbody id="opsBody"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
