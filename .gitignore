@@ -1,17 +1,9 @@
-
-.idea/
-.vscode/
-*.iml
-
-
-*.db
-*.sqlite
-
-
+# Сборка Maven
 target/
-bin/
-obj/
 
+# База данных SQLite
+*.db
 
-.DS_Store
-Thumbs.db
+# Логи
+*.log
+*.err
