@@ -1,0 +1,28 @@
+name: CI (сборка и тесты)
+
+on:
+  push:
+    branches: [ master, main, shnick ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Клонирование репозитория
+        uses: actions/checkout@v4
+
+      - name: Установка JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Сборка и запуск тестов
+        run: mvn -B test
+
+      - name: Сборка пакета (без тестов повторно)
+        run: mvn -B package -DskipTests
